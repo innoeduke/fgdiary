@@ -1,0 +1,4 @@
+flask>=3.0.0
+markdown>=3.0.0
+bleach>=6.0.0
+pytest>=7.0.0

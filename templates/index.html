@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>富贵日记</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="container">
+            <h1><i class="bi bi-sun"></i> 富贵日记</h1>
+            <p class="subtitle">记录每一天的故事与思考</p>
+        </div>
+    </div>
+    
+    <div class="container container-custom">
+        {% if journal %}
+        <div class="journal-page">
+            <div class="page-header d-flex justify-content-between align-items-center">
+                    <img src="/static/Rich-boy-200x200.png" alt="Rich" style="height:40px;border-radius:50%;margin-right:10px;">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h2>{{ journal.title }}</h2>
+                        <small class="opacity-75"><i class="bi bi-calendar3"></i> {{ journal.date }}</small>
+                    </div>
+                </div>
+                    <h2>{{ journal.title }}</h2>
+                    <small class="opacity-75"><i class="bi bi-calendar3"></i> {{ journal.date }}</small>
+                </div>
+                <div class="d-flex gap-2">
+                    <button id="exportImgBtn" class="back-btn" onclick="exportAsImage()">
+                        <i class="bi bi-image"></i> 导出图片
+                    </button>
+                    <a href="/" class="back-btn"><i class="bi bi-arrow-left"></i> 返回首页</a>
+                </div>
+            </div>
+            <div class="page-content journal-content">
+                {{ journal.content | safe }}
+            </div>
+        </div>
+        {% elif journals %}
+        <div class="row g-4">
+        {% for j in journals %}
+            <div class="col-md-6 col-lg-4">
+                <a href="/{{ j.date.replace('-', '/') }}/" class="journal-card">
+                    <div class="card-body">
+                        <span class="date-badge"><i class="bi bi-calendar3"></i> {{ j.date }}</span>
+                        <h5 class="card-title">{{ j.title }}</h5>
+                        <div class="preview-text">{{ j.preview | safe }}</div>
+                        <div class="read-more">阅读全文 <i class="bi bi-arrow-right"></i></div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-journal-text"></i>
+            <h3>还没有日记</h3>
+            <p>开始记录你的第一天吧</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+    async function exportAsImage() {
+        const btn = document.getElementById('exportImgBtn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-hourglass-split"></i> 生成中...';
+        btn.disabled = true;
+        
+        try {
+            const journalElement = document.querySelector('.journal-page');
+            
+            const canvas = await html2canvas(journalElement, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                logging: false
+            });
+            
+            const link = document.createElement('a');
+            const journalDate = '{{ journal.date if journal else "diary" }}';
+            link.download = `富贵日记_${journalDate}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            btn.innerHTML = '<i class="bi bi-check-lg"></i> 已导出!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2000);
+            
+        } catch (error) {
+            console.error('导出失败:', error);
+            alert('导出失败，请重试');
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    }
+    </script>
+</body>
+</html>
