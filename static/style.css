@@ -14,7 +14,7 @@ body {
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .hero-section .subtitle {
@@ -27,65 +27,82 @@ body {
     background: #fff;
     border: none;
     border-radius: 16px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
     transition: transform 0.3s, box-shadow 0.3s;
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    height: 100%;
-    display: block;
+    height: 250px;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
 }
 
 .journal-card:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
 .journal-card .card-body {
-    padding: 1.5rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 180px;
 }
 
 .journal-card .card-title {
     color: #333;
     font-weight: 700;
-    font-size: 1.1rem;
-    margin: 0.5rem 0;
+    font-size: 0.85rem;
+    margin: 0.3rem 0;
+    flex-shrink: 0;
 }
 
 .journal-card .date-badge {
     background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
     color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.65rem;
     display: inline-block;
-    margin-bottom: 1rem;
+    margin-bottom: 0.3rem;
     font-weight: 600;
+    flex-shrink: 0;
 }
 
 .journal-card .preview-text {
     color: #333;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 0.75rem;
+    line-height: 1.4;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    flex-grow: 1;
 }
 
 .journal-card .read-more {
-    color: #f5af19;
+    color: white;
+    background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
+    padding: 0.15rem 0.3rem;
+    border-radius: 6px;
+    font-size: 0.5rem;
     font-weight: 600;
-    margin-top: 1rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    margin-top: 8px;
+    margin-left: auto;
+    display: inline-block;
+    width: auto;
+    min-width: 40%;
+    text-align: center;
+    align-self: flex-end;
+    flex-shrink: 0;
 }
 
 .journal-page {
     background: white;
     border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
     overflow: hidden;
 }
 
@@ -111,7 +128,7 @@ body {
     opacity: 0.9;
 }
 
-.journal-page .page-header > * {
+.journal-page .page-header>* {
     position: relative;
     z-index: 1;
 }
@@ -148,8 +165,8 @@ body {
 }
 
 .back-btn {
-    background: rgba(255,255,255,0.25);
-    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.4);
     color: white;
     padding: 0.5rem 1.25rem;
     border-radius: 25px;
@@ -162,7 +179,7 @@ body {
 }
 
 .back-btn:hover {
-    background: rgba(255,255,255,0.35);
+    background: rgba(255, 255, 255, 0.35);
     color: white;
     transform: scale(1.05);
 }
@@ -181,9 +198,22 @@ body {
 }
 
 @keyframes bounce {
-    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-    40% {transform: translateY(-20px);}
-    60% {transform: translateY(-10px);}
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-20px);
+    }
+
+    60% {
+        transform: translateY(-10px);
+    }
 }
 
 .empty-state h3 {
@@ -192,10 +222,221 @@ body {
 }
 
 .empty-state p {
-    color: rgba(255,255,255,0.9);
+    color: rgba(255, 255, 255, 0.9);
     font-size: 1.1rem;
 }
 
+<<<<<<< Updated upstream
 .container-custom {
     max-width: 1000px;
+=======
+/* Mobile Responsiveness */
+@media (max-width: 1200px) {
+    .sidebar-right {
+        display: none;
+    }
+
+    .main-content {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mobile-lang-toggle {
+        display: none !important;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
+        color: white;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .mobile-lang-capsule {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border-radius: 12px;
+        padding: 2px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        width: fit-content;
+        border: 1px solid #eee;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 1001;
+        transform: scale(0.6);
+        transform-origin: right top;
+    }
+
+    .capsule-btn {
+        padding: 3px 10px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        color: #888;
+    }
+
+    .capsule-btn.active {
+        background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
+        color: white;
+    }
+
+    .capsule-divider {
+        width: 1px;
+        height: 12px;
+        background: #eee;
+        margin: 0 4px;
+    }
+
+    .mobile-header {
+        position: relative;
+        padding: 10px 0;
+        margin-bottom: 20px;
+    }
+
+    .journal-page {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100% !important;
+        height: auto !important;
+        min-width: unset !important;
+        padding: 20px;
+        box-shadow: none;
+        border: none;
+        z-index: 10;
+    }
+
+    .sidebar-left {
+        order: 1;
+        display: block !important;
+        border-bottom: none !important;
+        /* Removed border below header */
+    }
+
+    /* Hide nav and lang toggle on mobile left sidebar, only show header */
+    .sidebar-left .sidebar-nav,
+    .sidebar-left .lang-toggle {
+        display: none;
+    }
+
+    .main-content {
+        order: 2;
+        margin: 0 !important;
+        padding: 20px !important;
+        min-height: auto;
+        position: relative;
+        /* Anchor for absolute capsule */
+    }
+
+    .title-divider {
+        display: none !important;
+    }
+
+    .journal-content {
+        padding: 0 !important;
+        font-size: 0.8em;
+    }
+
+    .lang-section {
+        padding: 15px !important;
+        border-radius: 0;
+        box-shadow: none;
+        display: none;
+        /* Hidden by default, toggled via JS */
+    }
+
+    .lang-section.active {
+        display: block;
+    }
+
+    /* Hide the right sidebar on mobile as it's now in the menu */
+    .sidebar-right {
+        display: none !important;
+    }
+
+    /* Hide standard export button on mobile journal page */
+    .journal-page .page-header .gap-2 {
+        display: none !important;
+    }
+
+    .mobile-day-badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: white;
+        background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 6px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 5px rgba(241, 39, 23, 0.2);
+    }
+
+    .journal-page .mobile-day-badge {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+    }
+
+    .export-btn-mobile {
+        background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: opacity 0.2s;
+    }
+
+    .export-btn-mobile:active {
+        opacity: 0.8;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .journal-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .journal-card {
+        width: 100% !important;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+>>>>>>> Stashed changes
 }

@@ -5,7 +5,7 @@ Flask app to display daily journals
 
 from flask import Flask
 from models import get_journals, get_journal
-from routes import index, journal_by_date_str, journal_by_date
+from routes import index, journal_by_date_str, journal_by_date, set_language
 
 app = Flask(__name__)
 
@@ -13,6 +13,7 @@ app = Flask(__name__)
 app.add_url_rule('/', 'index', index)
 app.add_url_rule('/<date_str>/', 'journal_by_date_str', journal_by_date_str)
 app.add_url_rule('/<int:year>/<int:month>/<int:day>/', 'journal_by_date', journal_by_date)
+app.add_url_rule('/lang/<lang>/', 'set_language', set_language)
 
 if __name__ == '__main__':
     print("🌻 富贵日记服务启动中...")
