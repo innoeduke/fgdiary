@@ -3,6 +3,7 @@ from pathlib import Path
 import markdown
 import bleach
 from datetime import datetime
+import re
 
 JOURNAL_DIR = Path.home() / ".openclaw" / "workspace" / "memory" / "journal"
 JOURNAL_DIR_EN = Path.home() / ".openclaw" / "workspace" / "memory" / "journal_en"
@@ -46,8 +47,8 @@ def get_preview(content):
         preview_lines.append(line)
     return process_content('\n'.join(preview_lines) + "...")
 
-def get_journals():
-    """Get all journal entries"""
+def get_journals(include_content=False):
+    """Get all journal entries. Set include_content=True to process full body markdown."""
     journals = []
     
     if not JOURNAL_DIR.exists():
@@ -78,20 +79,39 @@ def get_journals():
                         title_en = line[2:].strip()
                         break
                 preview_en = get_preview(en_content)
-            
-            html_content = process_content(content)
+
+            day_match = re.search(r'Day\s*(\d+)', title, re.IGNORECASE)
+            day_number = f"Day {day_match.group(1)}" if day_match else ""
+            if day_number:
+                # Remove "Day N" and any following separator from the title
+                title = re.sub(r'Day\s*\d+\s*[-·:]?\s*', '', title, flags=re.IGNORECASE).strip()
+
+            title_en_final = title_en
+            day_number_en = ""
+            if title_en:
+                en_day_match = re.search(r'Day\s*(\d+)', title_en, re.IGNORECASE)
+                day_number_en = f"Day {en_day_match.group(1)}" if en_day_match else ""
+                if day_number_en:
+                    title_en_final = re.sub(r'Day\s*\d+\s*[-·:]?\s*', '', title_en, flags=re.IGNORECASE).strip()
+
             preview = get_preview(content)
             
-            journals.append({
+            entry = {
                 'date': date_str,
                 'weekday': get_weekday(date_str),
                 'weekday_en': get_weekday(date_str, 'en'),
                 'title': title,
-                'title_en': title_en,
-                'content': html_content,
+                'title_en': title_en_final,
+                'day_number': day_number,
+                'day_number_en': day_number_en or day_number,
                 'preview': preview,
                 'preview_en': preview_en
-            })
+            }
+
+            if include_content:
+                entry['content'] = process_content(content)
+            
+            journals.append(entry)
         except Exception as e:
             print(f"Error reading {file}: {e}")
     
@@ -126,11 +146,23 @@ def get_journal(date_str):
                 title_en = line[2:].strip()
                 break
     
+    day_match = re.search(r'Day\s*(\d+)', title, re.IGNORECASE)
+    day_number = f"Day {day_match.group(1)}" if day_match else ""
+    if day_number:
+        title = re.sub(r'Day\s*\d+\s*[-·:]?\s*', '', title, flags=re.IGNORECASE).strip()
+
+    day_number_en = ""
+    title_en_final = title_en
+    if title_en:
+        en_day_match = re.search(r'Day\s*(\d+)', title_en, re.IGNORECASE)
+        day_number_en = f"Day {en_day_match.group(1)}" if en_day_match else ""
+        if day_number_en:
+            title_en_final = re.sub(r'Day\s*\d+\s*[-·:]?\s*', '', title_en, flags=re.IGNORECASE).strip()
+
     html_content_zh = process_content(content)
     html_content_en = process_content(content_en) if content_en else ""
     
     # Add weekday to date
-    from datetime import datetime
     try:
         dt = datetime.strptime(date_str, '%Y-%m-%d')
         weekday = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][dt.weekday()]
@@ -141,8 +173,10 @@ def get_journal(date_str):
     return {
         'date': date_display, 
         'date_raw': date_str,
+        'day_number': day_number,
+        'day_number_en': day_number_en or day_number,
         'title': title,
-        'title_en': title_en,
+        'title_en': title_en_final,
         'content_zh': html_content_zh,
         'content_en': html_content_en
     }

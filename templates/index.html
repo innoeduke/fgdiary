@@ -1,338 +1,461 @@
 <!DOCTYPE html>
 <html lang="{{ lang }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ t.site_title }}</title>
+    <title data-t-key="site_title">{{ t.site_title }}</title>
     <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <style>
-        .lang-toggle {
-            display: flex;
-            gap: 5px;
-            background: #f8f9fa;
-            border-radius: 20px;
-            padding: 3px;
-        }
-        .lang-toggle a {
-            padding: 5px 12px;
-            border-radius: 15px;
-            text-decoration: none;
-            font-size: 12px;
-            transition: all 0.3s ease;
-        }
-        .lang-toggle a.active {
-            background: #0d6efd;
-            color: white;
-        }
-        .lang-toggle a:not(.active) {
-            color: #6c757d;
-        }
-        .lang-toggle a:not(.active):hover {
-            background: #e9ecef;
-        }
-        .lang-section {
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-        .lang-section.zh {
-            background: linear-gradient(135deg, #fff8f8 0%, #ffeef0 100%);
-            border-left: 5px solid #dc3545;
-        }
-        .lang-section.en {
-            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
-            border-left: 5px solid #0d6efd;
-        }
-        .small-btn {
-            padding: 4px 10px !important;
-            font-size: 12px !important;
-        }
-        .sidebar {
-            width: 280px;
-            min-width: 280px;
-            background: #fff;
-            border-right: 1px solid #eee;
-            padding: 20px;
-            height: 100vh;
-            overflow-y: auto;
-            position: fixed;
-            left: 0;
-            top: 0;
-        }
-        .sidebar-header {
-            text-align: center;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-            margin-bottom: 15px;
-        }
-        .sidebar-header img {
-            height: 150px;
-            width: 150px;
-            border-radius: 50%;
-            border: 2px solid #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .sidebar-header h5 {
-            margin-top: 8px;
-            margin-bottom: 0;
-            font-size: 16px;
-        }
-        .sidebar-nav {
-            margin-bottom: 20px;
-        }
-        .sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            color: #333;
-            text-decoration: none;
-            font-size: 14px;
-            transition: all 0.2s ease;
-        }
-        .sidebar-nav a:hover {
-            background: #f8f9fa;
-        }
-        .sidebar-nav a.active {
-            background: #e7f1ff;
-            color: #0d6efd;
-            font-weight: 500;
-        }
-        .article-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .article-list li {
-            margin-bottom: 6px;
-        }
-        .article-list a {
-            display: block;
-            padding: 8px 12px;
-            border-radius: 8px;
-            color: #333;
-            text-decoration: none;
-            font-size: 13px;
-            transition: all 0.2s ease;
-        }
-        .article-list a:hover {
-            background: #f8f9fa;
-        }
-        .article-list a.active {
-            background: #e7f1ff;
-            color: #0d6efd;
-            font-weight: 500;
-        }
-        .article-list .date {
-            font-size: 11px;
-            color: #999;
-            margin-bottom: 1px;
-        }
-        .article-list .title {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .month-group {
-            margin-bottom: 15px;
-        }
-        .month-label {
-            font-size: 12px;
-            font-weight: 600;
-            color: #666;
-            margin-bottom: 8px;
-            padding-bottom: 4px;
-            border-bottom: 1px solid #eee;
-        }
-        .toggle-icon {
-            font-size: 10px;
-            margin-right: 4px;
-        }
-        .main-content {
-            margin-left: 280px;
-            padding: 20px 30px;
-            min-height: 100vh;
-        }
-        @media (max-width: 768px) {
-            .sidebar {
-                display: none;
-            }
-            .main-content {
-                margin-left: 0;
-            }
-        }
-    </style>
 </head>
-<body>
-    <!-- Sidebar -->
-    <div class="sidebar">
+
+<body class="lang-{{ lang }}">
+    <!-- Left Sidebar: Branding & Medium-Screen List -->
+    <div class="sidebar sidebar-left">
         <div class="sidebar-header">
-            <a href="/" style="text-decoration: none; color: inherit;">
+            <a href="/">
                 <img src="/static/Rich-boy.png" alt="Rich">
-<<<<<<< Updated upstream
-                <h5>{{ t.site_title }}</h5>
-=======
                 <h5 data-t-key="site_title">{{ t.site_title }}</h5>
->>>>>>> Stashed changes
             </a>
         </div>
-        
-        <div class="sidebar-nav" style="{{ 'display:none' if not journal else '' }}">
+
+        <div class="lang-toggle">
+            <a href="#" onclick="switchLanguage('zh'); return false;"
+                class="lang-link zh {{ 'active' if lang == 'zh' else '' }}">中文</a>
+            <a href="#" onclick="switchLanguage('en'); return false;"
+                class="lang-link en {{ 'active' if lang == 'en' else '' }}">EN</a>
+        </div>
+
+        <!-- Article List for medium screens (visible between 768px and 1200px) -->
+        <div class="sidebar-list-medium d-xl-none">
+            <h6 class="list-header" style="margin-top: 2rem;">📚 <span data-t-key="list_header">{{ '文章列表' if lang ==
+                    'zh' else 'Articles' }}</span></h6>
+            <ul class="article-list">
+                {% for year, months in grouped_journals.items() %}
+                <li class="month-group">
+                    <div class="month-label" onclick="toggleYear('med-{{ year }}')">
+                        <i class="toggle-icon" id="icon-med-{{ year }}">▼</i>
+                        <span>{{ year }}</span>
+                    </div>
+                    <div id="year-med-{{ year }}">
+                        {% for month, articles in months.items() %}
+                        <div class="month-articles">
+                            <div class="month-toggle" onclick="toggleMonth('med-{{ year }}-{{ month }}')">
+                                <span class="toggle-icon" id="icon-med-{{ year }}-{{ month }}">▶</span>
+                                <span>{{ month }}</span>
+                            </div>
+                            <div id="month-med-{{ year }}-{{ month }}" class="month-content" style="display: none;">
+                                {% for j in articles %}
+                                <a href="/{{ j.date.replace('-', '/') }}/" data-date="{{ j.date }}"
+                                    class="{{ 'active' if journal and j.date == journal.date_raw else '' }}">
+                                    <div class="title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{
+                                        j.title if lang == 'zh' else j.title_en }}</div>
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right Sidebar: Permanent Desktop Article List -->
+    <div class="sidebar sidebar-right d-none d-xl-block">
+        <div class="sidebar-nav {{ 'sidebar-nav-hidden' if not journal else '' }}">
             <a href="/" class="{{ 'active' if not journal else '' }}">
-                <i class="bi bi-house"></i> {{ t.back_to_home }}
+                <i class="bi bi-house"></i> <span data-t-key="back_to_home">{{ t.back_to_home }}</span>
             </a>
         </div>
-        
-        <div class="lang-toggle" style="justify-content: center; margin-bottom: 15px;">
-            <a href="/lang/zh/" class="{{ 'active' if lang == 'zh' else '' }}">中文</a>
-            <a href="/lang/en/" class="{{ 'active' if lang == 'en' else '' }}">EN</a>
-        </div>
-        
-        <h6 style="color: #999; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; margin-bottom: 10px;">📚 文章列表</h6>
+        <h6 class="list-header">📚 <span data-t-key="list_header">{{ '文章列表' if lang == 'zh' else 'Articles' }}</span>
+        </h6>
         <ul class="article-list">
             {% for year, months in grouped_journals.items() %}
-            <li class="month-group">
-                <div class="month-label" style="cursor: pointer;" onclick="toggleYear('{{ year }}')">
-                    <i class="toggle-icon" id="icon-{{ year }}">▼</i> {{ year }}年
+            <li class="month-group" id="group-{{ year }}">
+                <div class="month-label" onclick="toggleYear('{{ year }}')">
+                    <i class="toggle-icon" id="icon-{{ year }}">▼</i>
+                    <span>{{ year }}</span><span class="zh-only">{{ '年' if lang == 'zh' else '' }}</span>
                 </div>
                 <div id="year-{{ year }}">
-                {% for month, articles in months.items() %}
-                <div style="padding-left: 10px; margin-bottom: 8px;">
-                    <div style="font-size: 11px; color: #888; margin-bottom: 4px; cursor: pointer;" onclick="toggleMonth('{{ year }}-{{ month }}')">
-                        <span class="toggle-icon" id="icon-{{ year }}-{{ month }}">▶</span> {{ month }}月
+                    {% for month, articles in months.items() %}
+                    <div class="month-articles" id="group-{{ year }}-{{ month }}">
+                        <div class="month-toggle" onclick="toggleMonth('{{ year }}-{{ month }}')">
+                            <span class="toggle-icon" id="icon-{{ year }}-{{ month }}">▶</span>
+                            <span>{{ month }}</span><span class="zh-only">{{ '月' if lang == 'zh' else '' }}</span>
+                        </div>
+                        <div id="month-{{ year }}-{{ month }}" class="month-content" style="display: none;">
+                            {% for j in articles %}
+                            <a href="/{{ j.date.replace('-', '/') }}/" data-date="{{ j.date }}"
+                                class="{{ 'active' if journal and j.date == journal.date_raw else '' }}">
+                                <div class="date">{{ j.date[8:] }}<span class="zh-only">{{ '日' if lang == 'zh' else ''
+                                        }}</span></div>
+                                <div class="title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{ j.title
+                                    if lang == 'zh' else j.title_en }}</div>
+                                <div class="read-more-hint en-only" style="font-size: 0.6rem; color: #f5af19;">View
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
                     </div>
-                    <div id="month-{{ year }}-{{ month }}" style="padding-left: 10px;">
-                    {% for j in articles %}
-                    <a href="/{{ j.date.replace('-', '/') }}/" class="{{ 'active' if journal and j.date == journal.date_raw else '' }}">
-                        <div class="date">{{ j.date[8:] }}日</div>
-                        <div class="title">{{ j.title if lang == 'zh' else j.title_en }}</div>
-                    </a>
                     {% endfor %}
-                    </div>
-                {% endfor %}
                 </div>
-            {% endfor %}
             </li>
+            {% endfor %}
         </ul>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
+        <!-- Universal Page Title -->
+        <h1 class="page-title" data-t-key="main_title">{{ t.main_title }}</h1>
+        <hr class="title-divider">
+
         {% if journal %}
         <div class="journal-page">
             <div class="page-header d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center">
                     <div>
-                        <h4>{{ journal.title if lang == 'zh' else journal.title_en }}</h4>
+                        {% set j_day = journal.day_number_en if lang == 'en' else journal.day_number %}
+                        <div class="mobile-day-badge t-data" data-zh="{{ journal.day_number }}"
+                            data-en="{{ journal.day_number_en }}">
+                            {{ j_day if j_day else '' }}
+                        </div>
+                        <h4 class="t-data" data-zh="{{ journal.title }}" data-en="{{ journal.title_en }}">{{
+                            journal.title if lang == 'zh' else journal.title_en }}</h4>
                         <small class="opacity-75">📅 {{ journal.date }}</small>
                     </div>
                 </div>
-                <div class="d-flex gap-2">
+                <!-- Mobile Controls in Header (Tucked) -->
+                <div class="mobile-lang-capsule">
+                    <a href="#" onclick="switchLanguage('zh'); return false;"
+                        class="capsule-btn zh {{ 'active' if lang == 'zh' else '' }}">中文</a>
+                    <div class="capsule-divider"></div>
+                    <a href="#" onclick="switchLanguage('en'); return false;"
+                        class="capsule-btn en {{ 'active' if lang == 'en' else '' }}">EN</a>
+                </div>
+                <div class="d-flex gap-2 export-container">
                     <button id="exportImgBtn" class="back-btn small-btn" onclick="exportAsImage()">
-                        <i class="bi bi-image"></i> {{ t.export_image }}
+                        <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
                     </button>
                 </div>
             </div>
             <div class="page-content journal-content">
-                {% if journal.content_zh and journal.content_en %}
-                <div class="lang-section {{ lang }}">
-                    {{ (journal.content_zh if lang == 'zh' else journal.content_en) | safe }}
+                <div class="lang-section zh {{ 'active' if lang == 'zh' else '' }}">
+                    {{ journal.content_zh | safe }}
                 </div>
-                {% else %}
-                {{ (journal.content_zh if journal.content_zh else journal.content_en) | safe }}
-                {% endif %}
+                <div class="lang-section en {{ 'active' if lang == 'en' else '' }}">
+                    {{ journal.content_en | safe if journal.content_en else journal.content_zh | safe }}
+                </div>
             </div>
         </div>
         {% elif journals %}
-        <div class="row g-2" style="flex-wrap: wrap;">
-        {% for j in journals %}
-            <div class="col-auto">
-                <a href="/{{ j.date.replace('-', '/') }}/" class="journal-card">
-                    <div class="card-body">
-                        <span class="date-badge">📅 {{ j.date }} {{ j.weekday if lang == 'zh' else j.weekday_en }}</span>
-                        <h5 class="card-title">{{ j.title if lang == 'zh' else j.title_en }}</h5>
-                        <div class="preview-text">{{ (j.preview_en if lang == 'en' and j.preview_en else j.preview) | safe }}</div>
-                        <div class="read-more">{{ t.read_more }} <i class="bi bi-arrow-right"></i></div>
-                    </div>
-                </a>
+        <div class="mobile-header">
+            <!-- Mobile Controls in Header (Tucked) -->
+            <div class="mobile-lang-capsule">
+                <a href="#" onclick="switchLanguage('zh'); return false;"
+                    class="capsule-btn zh {{ 'active' if lang == 'zh' else '' }}">中文</a>
+                <div class="capsule-divider"></div>
+                <a href="#" onclick="switchLanguage('en'); return false;"
+                    class="capsule-btn en {{ 'active' if lang == 'en' else '' }}">EN</a>
             </div>
-        {% endfor %}
+        </div>
+        <div class="journal-grid">
+            {% for j in journals %}
+            <a href="/{{ j.date.replace('-', '/') }}/" class="journal-card">
+                <div class="card-body">
+                    <span class="date-badge">📅 {{ j.date }} <span class="t-data" data-zh="{{ j.weekday }}"
+                            data-en="{{ j.weekday_en }}">{{ j.weekday if lang == 'zh' else j.weekday_en
+                            }}</span></span>
+                    {% set card_day = j.day_number_en if lang == 'en' else j.day_number %}
+                    <div class="mobile-day-badge t-data" data-zh="{{ j.day_number }}" data-en="{{ j.day_number_en }}">
+                        {{ card_day if card_day else '' }}
+                    </div>
+                    <h5 class="card-title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{ j.title if
+                        lang
+                        == 'zh' else j.title_en }}</h5>
+                    <div class="preview-text zh-only">{{ j.preview | safe }}</div>
+                    <div class="preview-text en-only">{{ j.preview_en | safe if j.preview_en else j.preview | safe
+                        }}
+                    </div>
+                    <div class="read-more">
+                        <span data-t-key="read_more">{{ t.read_more }}</span> <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
         </div>
         {% else %}
         <div class="empty-state">
             <i class="bi bi-journal-text"></i>
-            <h3>{{ t.no_journals }}</h3>
-            <p>{{ t.no_journals_hint }}</p>
+            <h3 data-t-key="no_journals">{{ t.no_journals }}</h3>
+            <p data-t-key="no_journals_hint">{{ t.no_journals_hint }}</p>
         </div>
         {% endif %}
     </div>
-    
+
+    <!-- Mobile Navigation Icon (Fixed Position) -->
+    <div class="mobile-controls">
+        <button class="mobile-menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="mobile-menu-overlay">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <h5 class="m-0" data-t-key="site_title">{{ t.site_title }}</h5>
+                <button class="close-btn" onclick="toggleMenu()">&times;</button>
+            </div>
+            <div class="mobile-menu-body">
+                <!-- Navigation -->
+                <div class="sidebar-nav mb-4">
+                    <a href="/" onclick="toggleMenu()" class="{{ 'active' if not journal else '' }}">
+                        <i class="bi bi-house"></i> <span data-t-key="back_to_home">{{ t.back_to_home }}</span>
+                    </a>
+                </div>
+
+                <!-- Actions -->
+                {% if journal %}
+                <div class="mobile-actions mb-4">
+                    <button class="export-btn-mobile w-100" onclick="exportAsImage(); toggleMenu();">
+                        <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
+                    </button>
+                </div>
+                {% endif %}
+
+                <!-- Article List -->
+                <h6 class="list-header">📚 <span data-t-key="list_header">{{ '文章列表' if lang == 'zh' else 'Articles'
+                        }}</span></h6>
+                <ul class="article-list mobile-article-list">
+                    {% for year, months in grouped_journals.items() %}
+                    <li class="month-group">
+                        <div class="month-label" onclick="toggleYear('mobile-{{ year }}')">
+                            <i class="toggle-icon" id="icon-mobile-{{ year }}">▼</i>
+                            <span>{{ year }}</span><span class="zh-only">{{ '年' if lang == 'zh' else '' }}</span>
+                        </div>
+                        <div id="year-mobile-{{ year }}">
+                            {% for month, articles in months.items() %}
+                            <div class="month-articles">
+                                <div class="month-toggle" onclick="toggleMonth('mobile-{{ year }}-{{ month }}')">
+                                    <span class="toggle-icon" id="icon-mobile-{{ year }}-{{ month }}">▶</span>
+                                    <span>{{ month }}</span><span class="zh-only">{{ '月' if lang == 'zh' else ''
+                                        }}</span>
+                                </div>
+                                <div id="month-mobile-{{ year }}-{{ month }}" class="month-content"
+                                    style="display: none;">
+                                    {% for j in articles %}
+                                    <a href="/{{ j.date.replace('-', '/') }}/" onclick="toggleMenu()"
+                                        class="{{ 'active' if journal and j.date == journal.date_raw else '' }}">
+                                        <div class="date">{{ j.date[8:] }}<span class="zh-only">{{ '日' if lang ==
+                                                'zh'
+                                                else '' }}</span></div>
+                                        <div class="title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{
+                                            j.title if lang == 'zh' else j.title_en }}</div>
+                                    </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script id="translations-data" type="application/json">
+        {{ TRANSLATIONS | tojson }}
+    </script>
+
     <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script>
-    async function exportAsImage() {
-        const btn = document.getElementById('exportImgBtn');
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '<i class="bi bi-hourglass-split"></i> {{ t.exporting }}';
-        btn.disabled = true;
-        
-        try {
-            const journalElement = document.querySelector('.journal-page');
-            
-            const canvas = await html2canvas(journalElement, {
-                scale: 2,
-                useCORS: true,
-                backgroundColor: '#ffffff',
-                logging: false
+        let currentLang = "{{ lang }}";
+        const translations = JSON.parse(document.getElementById('translations-data').textContent);
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        document.getElementById('mobileMenu').addEventListener('click', function (e) {
+            if (e.target === this) toggleMenu();
+        });
+
+        function switchLanguage(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+
+            // Update HTML tag
+            document.documentElement.lang = lang;
+            document.body.className = 'lang-' + lang;
+
+            // Update UI elements by key
+            document.querySelectorAll('[data-t-key]').forEach(el => {
+                const key = el.getAttribute('data-t-key');
+                if (key === 'list_header') {
+                    el.textContent = (lang === 'zh' ? '文章列表' : 'Articles');
+                } else if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
             });
-            
-            const link = document.createElement('a');
-            const journalDate = '{{ journal.date_raw if journal else "diary" }}';
-            link.download = `Fugui_Diary_${journalDate}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-            
-            btn.innerHTML = '<i class="bi bi-check-lg"></i> {{ t.exported }}';
-            setTimeout(() => {
+
+            // Update data-bound elements
+            document.querySelectorAll('.t-data').forEach(el => {
+                const val = el.getAttribute('data-' + lang);
+                if (val) el.textContent = val;
+            });
+
+            // Update active states for togglers
+            document.querySelectorAll('.lang-link, .capsule-btn').forEach(el => {
+                el.classList.toggle('active', el.classList.contains(lang));
+            });
+
+            // Toggle content visibility
+            document.querySelectorAll('.lang-section').forEach(el => {
+                el.classList.toggle('active', el.classList.contains(lang));
+            });
+
+            // Update special cases
+            document.title = translations[lang]['site_title'];
+
+            // Persist preference via cookie
+            document.cookie = `lang=${lang}; path=/; max-age=${60 * 60 * 24 * 365}`;
+        }
+
+        async function exportAsImage() {
+            const btn = document.getElementById('exportImgBtn');
+            const originalText = btn.innerHTML;
+            const t = translations[currentLang];
+
+            btn.innerHTML = `<i class="bi bi-hourglass-split"></i> <span>${t.exporting}</span>`;
+            btn.disabled = true;
+
+            try {
+                const journalElement = document.querySelector('.journal-page');
+
+                const canvas = await html2canvas(journalElement, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    logging: false
+                });
+
+                const link = document.createElement('a');
+                const journalDate = '{{ journal.date_raw if journal else "diary" }}';
+                link.download = `Fugui_Diary_${journalDate}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                btn.innerHTML = `<i class="bi bi-check-lg"></i> <span>${t.exported}</span>`;
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 2000);
+
+            } catch (error) {
+                console.error(t.export_failed + ':', error);
+                alert(t.export_failed);
                 btn.innerHTML = originalText;
                 btn.disabled = false;
-            }, 2000);
-            
-        } catch (error) {
-            console.error('{{ t.export_failed }}:', error);
-            alert('{{ t.export_failed }}');
-            btn.innerHTML = originalText;
-            btn.disabled = false;
+            }
         }
-    }
-    
-    function toggleYear(year) {
-        const el = document.getElementById('year-' + year);
-        const icon = document.getElementById('icon-' + year);
-        if (el.style.display === 'none') {
-            el.style.display = 'block';
-            icon.textContent = '▼';
-        } else {
-            el.style.display = 'none';
-            icon.textContent = '▶';
+
+        function toggleYear(year) {
+            const el = document.getElementById('year-' + year);
+            const icon = document.getElementById('icon-' + year);
+            if (!el) return;
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+                icon.textContent = '▼';
+            } else {
+                el.style.display = 'none';
+                icon.textContent = '▶';
+            }
         }
-    }
-    
-    function toggleMonth(id) {
-        const el = document.getElementById('month-' + id);
-        const icon = document.getElementById('icon-' + id);
-        if (el.style.display === 'none') {
-            el.style.display = 'block';
-            icon.textContent = '▼';
-        } else {
-            el.style.display = 'none';
-            icon.textContent = '▶';
+
+        function toggleMonth(id) {
+            const el = document.getElementById('month-' + id);
+            const icon = document.getElementById('icon-' + id);
+            if (!el) return;
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+                icon.textContent = '▼';
+            } else {
+                el.style.display = 'none';
+                icon.textContent = '▶';
+            }
         }
-    }
+
+        // Auto-expand current archive
+        function autoExpandArchive() {
+            // First, collapse all
+            document.querySelectorAll('.month-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('[id^="year-"]').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.toggle-icon').forEach(icon => {
+                if (icon && icon.parentElement.classList.contains('month-label')) {
+                    icon.textContent = '▶';
+                } else if (icon && icon.parentElement.classList.contains('month-toggle')) {
+                    icon.textContent = '▶';
+                }
+            });
+
+            const activeLink = document.querySelector('.article-list .active');
+            if (activeLink) {
+                const date = activeLink.getAttribute('data-date');
+                if (date) {
+                    const year = date.substring(0, 4);
+                    const month = date.substring(5, 7);
+
+                    const prefixes = ['', 'med-', 'mobile-'];
+                    prefixes.forEach(prefix => {
+                        const yearEl = document.getElementById('year-' + prefix + year);
+                        const yearIcon = document.getElementById('icon-' + prefix + year);
+                        if (yearEl) {
+                            yearEl.style.display = 'block';
+                            if (yearIcon) yearIcon.textContent = '▼';
+                        }
+
+                        const monthId = prefix + year + '-' + month;
+                        const monthEl = document.getElementById('month-' + monthId);
+                        const monthIcon = document.getElementById('icon-' + monthId);
+                        if (monthEl) {
+                            monthEl.style.display = 'block';
+                            if (monthIcon) monthIcon.textContent = '▼';
+                        }
+                    });
+                }
+            } else {
+                // Expand the first year by default if on home page
+                const groups = document.querySelectorAll('.month-group');
+                if (groups && groups.length > 0) {
+                    const firstYearLabel = groups[0].querySelector('.month-label');
+                    if (firstYearLabel) {
+                        const onclick = firstYearLabel.getAttribute('onclick');
+                        const match = onclick.match(/'([^']+)'/);
+                        if (match) {
+                            const yearId = match[1];
+                            const yearEl = document.getElementById('year-' + yearId);
+                            const icon = document.getElementById('icon-' + yearId);
+                            if (yearEl) {
+                                yearEl.style.display = 'block';
+                                if (icon) icon.textContent = '▼';
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        window.onload = autoExpandArchive;
     </script>
 </body>
+
 </html>

@@ -16,8 +16,9 @@ app.add_url_rule('/<int:year>/<int:month>/<int:day>/', 'journal_by_date', journa
 app.add_url_rule('/lang/<lang>/', 'set_language', set_language)
 
 if __name__ == '__main__':
-    print("🌻 富贵日记服务启动中...")
-    print("📁 日记目录: ~/.openclaw/workspace/memory/journal")
-    print("🌐 访问地址: http://localhost:5001")
-    print("📖 访问日期: http://localhost:5001/2026-03-09/")
-    app.run(host='0.0.0.0', port=5001, debug=False)
+    import os
+    port = int(os.environ.get('PORT', 5001))
+    print(f"🌻 富贵日记服务启动中...")
+    print(f"📁 日记目录: ~/.openclaw/workspace/memory/journal")
+    print(f"🌐 访问地址: http://localhost:{port}")
+    app.run(host='0.0.0.0', port=port, debug=False)

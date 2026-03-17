@@ -8,6 +8,7 @@ JOURNAL_DIR = Path.home() / ".openclaw" / "workspace" / "memory" / "journal"
 TRANSLATIONS = {
     "zh": {
         "site_title": "富贵日记",
+        "main_title": "富贵日记",
         "site_subtitle": "记录每一天的故事与思考",
         "back_to_home": "返回首页",
         "export_image": "导出图片",
@@ -33,6 +34,7 @@ TRANSLATIONS = {
     },
     "en": {
         "site_title": "Fugui Diary",
+        "main_title": "Rich's Diaries",
         "site_subtitle": "Stories and thoughts from each day",
         "back_to_home": "Back to Home",
         "export_image": "Export Image",

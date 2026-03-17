@@ -19,11 +19,11 @@ def group_journals_by_date(journals):
 def index():
     """Home page - list all journals"""
     lang = request.cookies.get('lang', 'zh')
-    journals = get_journals()
-    all_journals = get_journals()
-    grouped_journals = group_journals_by_date(all_journals)
-    t = get_all_translations(lang)
-    return render_template('index.html', journals=journals, all_journals=all_journals, grouped_journals=grouped_journals, lang=lang, t=t)
+    journals = get_journals(include_content=False)
+    grouped_journals = group_journals_by_date(journals)
+    from translations import TRANSLATIONS
+    t = TRANSLATIONS[lang]
+    return render_template('index.html', journals=journals, all_journals=journals, grouped_journals=grouped_journals, lang=lang, t=t, TRANSLATIONS=TRANSLATIONS)
 
 def set_language(lang):
     """Set language and redirect to previous page"""
@@ -55,5 +55,6 @@ def journal_by_date(year, month, day):
     all_journals = get_journals()
     grouped_journals = group_journals_by_date(all_journals)
     
-    t = get_all_translations(lang)
-    return render_template('index.html', journal=journal, all_journals=all_journals, grouped_journals=grouped_journals, lang=lang, t=t)
+    from translations import TRANSLATIONS
+    t = TRANSLATIONS[lang]
+    return render_template('index.html', journal=journal, all_journals=all_journals, grouped_journals=grouped_journals, lang=lang, t=t, TRANSLATIONS=TRANSLATIONS)
