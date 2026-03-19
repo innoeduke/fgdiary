@@ -48,8 +48,8 @@
                             </div>
                             <div id="month-med-{{ year }}-{{ month }}" class="month-content" style="display: none;">
                                 {% for j in articles %}
-                                <a href="/{{ j.date.replace('-', '/') }}/" data-date="{{ j.date }}"
-                                    class="{{ 'active' if journal and j.date == journal.date_raw else '' }}">
+                                <a href="/diary/{{ j.date.replace('-', '/') }}/" data-date="{{ j.date }}"
+                                    class="{{ 'active' if journal is defined and journal and j.date == journal.date_raw else '' }}">
                                     <div class="title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{
                                         j.title if lang == 'zh' else j.title_en }}</div>
                                 </a>
@@ -64,39 +64,32 @@
         </div>
     </div>
 
-    <!-- Right Sidebar: Permanent Desktop Article List -->
+    <!-- Right Sidebar: Article List (Desktop Only, xl+) -->
     <div class="sidebar sidebar-right d-none d-xl-block">
-        <div class="sidebar-nav {{ 'sidebar-nav-hidden' if not journal else '' }}">
-            <a href="/" class="{{ 'active' if not journal else '' }}">
-                <i class="bi bi-house"></i> <span data-t-key="back_to_home">{{ t.back_to_home }}</span>
-            </a>
-        </div>
-        <h6 class="list-header">📚 <span data-t-key="list_header">{{ '文章列表' if lang == 'zh' else 'Articles' }}</span>
-        </h6>
+        <h6 class="list-header">📚 <span data-t-key="list_header">{{ '文章列表' if lang == 'zh' else 'Articles'
+                }}</span></h6>
         <ul class="article-list">
             {% for year, months in grouped_journals.items() %}
-            <li class="month-group" id="group-{{ year }}">
+            <li class="month-group">
                 <div class="month-label" onclick="toggleYear('{{ year }}')">
                     <i class="toggle-icon" id="icon-{{ year }}">▼</i>
                     <span>{{ year }}</span><span class="zh-only">{{ '年' if lang == 'zh' else '' }}</span>
                 </div>
                 <div id="year-{{ year }}">
                     {% for month, articles in months.items() %}
-                    <div class="month-articles" id="group-{{ year }}-{{ month }}">
+                    <div class="month-articles">
                         <div class="month-toggle" onclick="toggleMonth('{{ year }}-{{ month }}')">
                             <span class="toggle-icon" id="icon-{{ year }}-{{ month }}">▶</span>
                             <span>{{ month }}</span><span class="zh-only">{{ '月' if lang == 'zh' else '' }}</span>
                         </div>
                         <div id="month-{{ year }}-{{ month }}" class="month-content" style="display: none;">
                             {% for j in articles %}
-                            <a href="/{{ j.date.replace('-', '/') }}/" data-date="{{ j.date }}"
-                                class="{{ 'active' if journal and j.date == journal.date_raw else '' }}">
+                            <a href="/diary/{{ j.date.replace('-', '/') }}/" data-date="{{ j.date }}"
+                                class="{{ 'active' if journal is defined and journal and j.date == journal.date_raw else '' }}">
                                 <div class="date">{{ j.date[8:] }}<span class="zh-only">{{ '日' if lang == 'zh' else ''
                                         }}</span></div>
-                                <div class="title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{ j.title
-                                    if lang == 'zh' else j.title_en }}</div>
-                                <div class="read-more-hint en-only" style="font-size: 0.6rem; color: #f5af19;">View
-                                </div>
+                                <div class="title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{
+                                    j.title if lang == 'zh' else j.title_en }}</div>
                             </a>
                             {% endfor %}
                         </div>
@@ -134,82 +127,11 @@
             </div>
         </div>
 
-        <!-- Universal Page Title (Desktop Only or conditionally styled) -->
+        <!-- Universal Page Title (Desktop Only) -->
         <h1 class="page-title desktop-only-title" data-t-key="main_title">{{ t.main_title }}</h1>
         <hr class="title-divider desktop-only-divider">
 
-        {% if journal %}
-        <div class="journal-page">
-            <div class="page-header">
-                <div class="header-main-row d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center">
-                        <div>
-                            {% set j_day = journal.day_number_en if lang == 'en' else journal.day_number %}
-                            <div class="mobile-day-badge t-data" data-zh="{{ journal.day_number }}"
-                                data-en="{{ journal.day_number_en }}">
-                                {{ j_day if j_day else '' }}
-                            </div>
-                            <h4 class="t-data" data-zh="{{ journal.title }}" data-en="{{ journal.title_en }}">{{
-                                journal.title if lang == 'zh' else journal.title_en }}</h4>
-                            <small class="opacity-75">📅 {{ journal.date }}</small>
-                        </div>
-                    </div>
-
-                    <div class="header-controls-group d-none d-md-flex align-items-center gap-2">
-                        <!-- Desktop Language Capsule -->
-                        <div class="desktop-lang-capsule">
-                            <!-- Desktop usually has the language toggle in the sidebar-left, 
-                                 but if it's missing from the main content, we might keep it tucked here -->
-                        </div>
-
-                        <div class="export-container">
-                            <button id="exportImgBtn" class="back-btn small-btn" onclick="exportAsImage()">
-                                <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="page-content journal-content">
-                <div class="lang-section zh {{ 'active' if lang == 'zh' else '' }}">
-                    {{ journal.content_zh | safe }}
-                </div>
-                <div class="lang-section en {{ 'active' if lang == 'en' else '' }}">
-                    {{ journal.content_en | safe if journal.content_en else journal.content_zh | safe }}
-                </div>
-            </div>
-        </div>
-        {% elif journals %}
-        <div class="journal-grid">
-            {% for j in journals %}
-            <a href="/{{ j.date.replace('-', '/') }}/" class="journal-card">
-                <div class="card-body">
-                    <span class="date-badge">📅 {{ j.date }} <span class="t-data" data-zh="{{ j.weekday }}"
-                            data-en="{{ j.weekday_en }}">{{ j.weekday if lang == 'zh' else j.weekday_en
-                            }}</span></span>
-                    {% set card_day = j.day_number_en if lang == 'en' else j.day_number %}
-                    <div class="mobile-day-badge t-data" data-zh="{{ j.day_number }}" data-en="{{ j.day_number_en }}">
-                        {{ card_day if card_day else '' }}
-                    </div>
-                    <h5 class="card-title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{ j.title if
-                        lang == 'zh' else j.title_en }}</h5>
-                    <div class="preview-text zh-only">{{ j.preview | safe }}</div>
-                    <div class="preview-text en-only">{{ j.preview_en | safe if j.preview_en else j.preview | safe }}
-                    </div>
-                    <div class="read-more">
-                        <span data-t-key="read_more">{{ t.read_more }}</span> <i class="bi bi-arrow-right"></i>
-                    </div>
-                </div>
-            </a>
-            {% endfor %}
-        </div>
-        {% else %}
-        <div class="empty-state">
-            <i class="bi bi-journal-text"></i>
-            <h3 data-t-key="no_journals">{{ t.no_journals }}</h3>
-            <p data-t-key="no_journals_hint">{{ t.no_journals_hint }}</p>
-        </div>
-        {% endif %}
+        {% block content %}{% endblock %}
     </div>
 
     <!-- Mobile Menu Overlay -->
@@ -225,14 +147,14 @@
             <div class="mobile-menu-body">
                 <!-- Navigation -->
                 <div class="sidebar-nav mb-4">
-                    <a href="/" onclick="toggleMenu()" class="{{ 'active' if not journal else '' }}">
+                    <a href="/" onclick="toggleMenu()" class="{{ 'active' if not (journal is defined and journal) else '' }}">
                         <i class="bi bi-house"></i> <span data-t-key="back_to_home">{{ t.back_to_home }}</span>
                     </a>
                 </div>
 
                 <!-- Actions -->
                 <div class="mobile-actions mb-4">
-                    {% if journal %}
+                    {% if journal is defined and journal %}
                     <button class="export-btn-mobile w-100" onclick="exportAsImage(); toggleMenu();">
                         <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
                     </button>
@@ -260,8 +182,8 @@
                                 <div id="month-mobile-{{ year }}-{{ month }}" class="month-content"
                                     style="display: none;">
                                     {% for j in articles %}
-                                    <a href="/{{ j.date.replace('-', '/') }}/" onclick="toggleMenu()"
-                                        class="{{ 'active' if journal and j.date == journal.date_raw else '' }}">
+                                    <a href="/diary/{{ j.date.replace('-', '/') }}/" onclick="toggleMenu()"
+                                        class="{{ 'active' if journal is defined and journal and j.date == journal.date_raw else '' }}">
                                         <div class="date">{{ j.date[8:] }}<span class="zh-only">{{ '日' if lang ==
                                                 'zh'
                                                 else '' }}</span></div>
@@ -303,11 +225,9 @@
             if (lang === currentLang) return;
             currentLang = lang;
 
-            // Update HTML tag
             document.documentElement.lang = lang;
             document.body.className = 'lang-' + lang;
 
-            // Update UI elements by key
             document.querySelectorAll('[data-t-key]').forEach(el => {
                 const key = el.getAttribute('data-t-key');
                 if (key === 'list_header') {
@@ -317,31 +237,26 @@
                 }
             });
 
-            // Update data-bound elements
             document.querySelectorAll('.t-data').forEach(el => {
                 const val = el.getAttribute('data-' + lang);
                 if (val) el.textContent = val;
             });
 
-            // Update active states for togglers
             document.querySelectorAll('.lang-link, .capsule-btn').forEach(el => {
                 el.classList.toggle('active', el.classList.contains(lang));
             });
 
-            // Toggle content visibility
             document.querySelectorAll('.lang-section').forEach(el => {
                 el.classList.toggle('active', el.classList.contains(lang));
             });
 
-            // Update special cases
             document.title = translations[lang]['site_title'];
-
-            // Persist preference via cookie
             document.cookie = `lang=${lang}; path=/; max-age=${60 * 60 * 24 * 365}`;
         }
 
         async function exportAsImage() {
             const btn = document.getElementById('exportImgBtn');
+            if (!btn) return;
             const originalText = btn.innerHTML;
             const t = translations[currentLang];
 
@@ -350,7 +265,6 @@
 
             try {
                 const journalElement = document.querySelector('.journal-page');
-
                 const canvas = await html2canvas(journalElement, {
                     scale: 2,
                     useCORS: true,
@@ -359,8 +273,7 @@
                 });
 
                 const link = document.createElement('a');
-                const journalDate = '{{ journal.date_raw if journal else "diary" }}';
-                link.download = `Fugui_Diary_${journalDate}.png`;
+                link.download = `Fugui_Diary_export.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
 
@@ -404,9 +317,7 @@
             }
         }
 
-        // Auto-expand current archive
         function autoExpandArchive() {
-            // Collapse everything first
             document.querySelectorAll('.month-content, [id^="year-"]').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.toggle-icon').forEach(icon => icon.textContent = '▶');
 
@@ -446,7 +357,7 @@
                         if (yIcon) yIcon.textContent = '▼';
                     }
                     if (targetMonth) {
-                        const mId = prefix === 'mobile-' ? prefix + targetYear + '-' + targetMonth : prefix + targetYear + '-' + targetMonth;
+                        const mId = prefix + targetYear + '-' + targetMonth;
                         const mEl = document.getElementById('month-' + mId);
                         if (mEl) {
                             mEl.style.display = 'block';

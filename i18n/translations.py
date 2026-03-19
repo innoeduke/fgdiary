@@ -1,9 +1,4 @@
 """Internationalization (i18n) translations"""
-import os
-from pathlib import Path
-
-# Get the journal directory
-JOURNAL_DIR = Path.home() / ".openclaw" / "workspace" / "memory" / "journal"
 
 TRANSLATIONS = {
     "zh": {

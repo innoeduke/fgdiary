@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if journals %}
+<div class="journal-grid">
+    {% for j in journals %}
+    <a href="/diary/{{ j.date.replace('-', '/') }}/" class="journal-card">
+        <div class="card-body">
+            <span class="date-badge">📅 {{ j.date }} <span class="t-data" data-zh="{{ j.weekday }}"
+                    data-en="{{ j.weekday_en }}">{{ j.weekday if lang == 'zh' else j.weekday_en
+                    }}</span></span>
+            {% set card_day = j.day_number_en if lang == 'en' else j.day_number %}
+            <div class="mobile-day-badge t-data" data-zh="{{ j.day_number }}" data-en="{{ j.day_number_en }}">
+                {{ card_day if card_day else '' }}
+            </div>
+            <h5 class="card-title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{ j.title if
+                lang == 'zh' else j.title_en }}</h5>
+            <div class="preview-text zh-only">{{ j.preview | safe }}</div>
+            <div class="preview-text en-only">{{ j.preview_en | safe if j.preview_en else j.preview | safe }}
+            </div>
+            <div class="read-more">
+                <span data-t-key="read_more">{{ t.read_more }}</span> <i class="bi bi-arrow-right"></i>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="bi bi-journal-text"></i>
+    <h3 data-t-key="no_journals">{{ t.no_journals }}</h3>
+    <p data-t-key="no_journals_hint">{{ t.no_journals_hint }}</p>
+</div>
+{% endif %}
+{% endblock %}

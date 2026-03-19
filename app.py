@@ -1,26 +1,50 @@
 #!/usr/bin/env python3
 """
-Flask app to display daily journals
+Flask app to display daily journals — Fugui Diary (富贵日记)
 """
-
+import os
 from flask import Flask
-from models import get_journals, get_journal
-from routes import index, journal_by_date_str, journal_by_date, set_language
+from dotenv import load_dotenv
 
-app = Flask(__name__)
+# Load environment variables from .env file
+load_dotenv()
 
-# Register routes
-app.add_url_rule('/', 'index', index)
-app.add_url_rule('/<date_str>/', 'journal_by_date_str', journal_by_date_str)
-app.add_url_rule('/<int:year>/<int:month>/<int:day>/', 'journal_by_date', journal_by_date)
-app.add_url_rule('/lang/<lang>/', 'set_language', set_language)
+
+def create_app():
+    """Application factory"""
+    app = Flask(__name__)
+
+    # Register blueprints
+    from home import home_bp
+    from diary import diary_bp
+
+    app.add_url_rule('/lang/<lang>/', 'set_language', _set_language)
+    app.register_blueprint(home_bp)
+    app.register_blueprint(diary_bp)
+
+    # Configure logging for debug mode
+    if app.debug or os.environ.get('FLASK_DEBUG') == '1' or os.environ.get('FLASK_ENV') == 'development':
+        import logging
+        app.logger.setLevel(logging.DEBUG)
+        app.logger.debug("Debug logging enabled")
+
+    return app
+
+
+def _set_language(lang):
+    """Set language cookie and redirect back"""
+    from flask import request, make_response
+    referer = request.referrer or '/'
+    response = make_response(f'<script>window.location.href="{referer}"</script>')
+    response.set_cookie('lang', lang, max_age=60 * 60 * 24 * 365)
+    return response
+
+
+app = create_app()
 
 if __name__ == '__main__':
-    import os
-    from pathlib import Path
-    port = int(os.environ.get("PORT", 8080))
-    journal_base = Path.home() / "workspaces" / "fugui-diary"
+    port = int(os.environ.get("PORT", 5001))
+    debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
     print(f"🌻 富贵日记服务启动中...")
-    print(f"📁 日记目录: {journal_base}")
-    print(f"🌐 访问地址: http://localhost:{port}")
-    app.run(host='0.0.0.0', port=port, debug=False)
+    print(f"🌐 访问地址: http://localhost:{port} (Debug: {debug_mode})")
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)

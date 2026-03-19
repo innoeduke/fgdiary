@@ -1,14 +1,14 @@
 import pytest
 import sys
 from pathlib import Path
-from unittest.mock import patch, mock_open
 import markdown
 import bleach
 
 # Add parent to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from models import get_journals, get_journal, JOURNAL_DIR
+from diary.models import get_journals, get_journal
+from config import JOURNAL_BASE
 
 @pytest.fixture
 def client():
@@ -19,10 +19,10 @@ def client():
 
 class TestJournalDir:
     def test_journal_dir_exists(self):
-        assert JOURNAL_DIR.exists()
+        assert JOURNAL_BASE.exists()
 
     def test_journal_dir_is_directory(self):
-        assert JOURNAL_DIR.is_dir()
+        assert JOURNAL_BASE.is_dir()
 
 class TestMarkdownRendering:
     def test_markdown_basic(self):
@@ -51,8 +51,9 @@ class TestRoutes:
         response = client.get('/')
         assert response.status_code in [200, 404]
 
-    def test_journal_route_format(self, client):
-        response = client.get('/2026/03/09/')
+    def test_diary_route_format(self, client):
+        """Updated route: /diary/<year>/<month>/<day>/"""
+        response = client.get('/diary/2026/03/09/')
         assert response.status_code in [200, 404]
 
 class TestApp:

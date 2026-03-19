@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="journal-page">
+    <div class="page-header">
+        <div class="header-main-row d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <div>
+                    {% set j_day = journal.day_number_en if lang == 'en' else journal.day_number %}
+                    <div class="mobile-day-badge t-data" data-zh="{{ journal.day_number }}"
+                        data-en="{{ journal.day_number_en }}">
+                        {{ j_day if j_day else '' }}
+                    </div>
+                    <h4 class="t-data" data-zh="{{ journal.title }}" data-en="{{ journal.title_en }}">{{
+                        journal.title if lang == 'zh' else journal.title_en }}</h4>
+                    <small class="opacity-75">📅 {{ journal.date }}</small>
+                </div>
+            </div>
+
+            <div class="header-controls-group d-none d-md-flex align-items-center gap-2">
+                <div class="export-container">
+                    <button id="exportImgBtn" class="back-btn small-btn" onclick="exportAsImage()">
+                        <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page-content journal-content">
+        <div class="lang-section zh {{ 'active' if lang == 'zh' else '' }}">
+            {{ journal.content_zh | safe }}
+        </div>
+        <div class="lang-section en {{ 'active' if lang == 'en' else '' }}">
+            {{ journal.content_en | safe if journal.content_en else journal.content_zh | safe }}
+        </div>
+    </div>
+</div>
+{% endblock %}
