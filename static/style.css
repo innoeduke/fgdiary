@@ -265,12 +265,13 @@ body {
 }
 
 .card-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 800;
     color: #333;
     margin-bottom: 0.75rem;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     line-height: 1.3;
@@ -282,6 +283,7 @@ body {
     line-height: 1.5;
     display: -webkit-box;
     -webkit-line-clamp: 4;
+    line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
     flex-grow: 1;
@@ -446,127 +448,188 @@ body {
         display: none !important;
     }
 
-    .main-content {
-        margin-left: 0;
-        margin-right: 0;
-        padding: 15px;
-    }
-
-    .mobile-controls {
+    /* Redesigned Mobile Header */
+    .mobile-header-refined {
         display: block !important;
+        background: #fff;
     }
 
-    .mobile-menu-toggle {
-        display: flex !important;
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        width: 45px;
-        height: 45px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
-        color: white;
-        border: none;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        z-index: 2000;
+    /* Warm Gradient Utility Bar */
+    .mobile-utility-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        background: linear-gradient(135deg, #f5af19 0%, #f0932b 50%, #e17055 100%);
+        border-radius: 0 0 16px 16px;
+    }
+
+    .mobile-menu-toggle-embedded {
+        display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 24px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(5px);
+        color: white;
+        border: none;
+        font-size: 22px;
         cursor: pointer;
+        transition: background 0.2s ease;
     }
 
+    .mobile-menu-toggle-embedded:active {
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Lang Capsule in Utility Bar */
     .mobile-lang-capsule {
         display: flex !important;
         align-items: center;
-        justify-content: center;
-        background: white;
-        border-radius: 12px;
-        padding: 2px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        width: fit-content;
-        border: 1px solid #eee;
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        z-index: 1001;
-        transform: scale(0.6);
-        transform-origin: right top;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(5px);
+        border-radius: 20px;
+        padding: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .capsule-btn {
-        padding: 3px 10px;
-        border-radius: 10px;
-        font-size: 10px;
+        padding: 5px 14px;
+        border-radius: 16px;
+        font-size: 12px;
         font-weight: 800;
         text-decoration: none;
-        transition: all 0.3s ease;
-        color: #888;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        color: rgba(255, 255, 255, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .capsule-btn.active {
-        background: linear-gradient(135deg, #f5af19 0%, #f12717 100%);
-        color: white;
+        background: white;
+        color: #e17055;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
     .capsule-divider {
         width: 1px;
-        height: 12px;
-        background: #eee;
-        margin: 0 4px;
+        height: 14px;
+        background: rgba(255, 255, 255, 0.3);
+        margin: 0 2px;
     }
 
-    .mobile-header {
-        display: block !important;
-        position: relative;
-        padding: 10px 0;
-        margin-bottom: 20px;
+    /* Centered Branding Section */
+    .mobile-branding {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px 15px 15px;
     }
 
-    .page-title {
-        text-align: center;
-        font-size: 1.8rem;
-        margin-top: 0;
-        margin-bottom: 20px;
+    .mobile-hero-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        box-shadow: 0 8px 30px rgba(245, 175, 25, 0.2);
+        border: 4px solid #f5af19;
     }
 
+    .mobile-site-title {
+        margin-top: 12px;
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #5a3e1b;
+        letter-spacing: 2px;
+    }
+
+    /* Hide Desktop Elements on Mobile */
+    .desktop-only-title,
+    .desktop-only-divider,
     .title-divider {
-        display: none;
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 20px 15px !important;
+        padding-top: 0 !important;
     }
 
     .journal-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 0;
+        width: 100%;
     }
 
     .journal-card {
         width: 100% !important;
-        max-width: 400px;
-        margin: 0 auto;
+        /* Full width */
+        max-width: none !important;
+        margin: 0 !important;
         height: auto;
-        min-height: 180px;
+        min-height: 160px;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    /* Card Font Scaling -10% */
+    .journal-card .date-badge {
+        font-size: 0.81rem !important; /* 0.9 * 0.9 */
+    }
+
+    .journal-card .card-title {
+    font-size: 0.9rem;
+        font-size: 1.125rem !important; /* 1.25 * 0.9 */
+        margin: 10px 0;
+    }
+
+    .journal-card .preview-text {
+        font-size: 0.855rem !important; /* 0.95 * 0.9 */
+        line-height: 1.5;
+    }
+
+    .journal-card .read-more {
+        font-size: 0.81rem !important; /* 0.9 * 0.9 */
+        margin-top: 15px;
     }
 
     .journal-page {
-        min-height: calc(100vh - 60px);
+        min-height: calc(100vh - 40px);
         box-shadow: none;
         border-radius: 0;
     }
 
     .page-header {
-        padding: 20px 15px;
-    }
-
-    .page-header h4 {
-        font-size: 1.4rem;
-        margin-right: 40px;
-        /* Make room for capsule */
+        padding: 15px 10px;
     }
 
     .journal-content {
         padding: 20px 15px;
         font-size: 0.75em;
-        /* Requested small font size */
     }
+
+    /* Clean up Desktop Redundancies */
+    /* The following styles were removed as they are now handled by the new structure or are redundant */
+    /* .sidebar-left, .sidebar-right { display: none !important; } */
+    /* .header-controls-group { ... } */
+    /* .journal-page .header-controls-group { ... } */
+    /* .mobile-controls { display: none !important; } */
+    /* .capsule-btn { ... } */
+    /* .capsule-btn.active { ... } */
+    /* .capsule-divider { ... } */
+    /* .page-title { ... } */
+    /* .journal-grid { ... } */
+    /* .journal-card { ... } */
+    /* .journal-page { ... } */
+    /* .page-header { ... } */
+    /* .page-header h4 { ... } */
 
     /* Mobile Menu Overlay */
     .mobile-menu-overlay {

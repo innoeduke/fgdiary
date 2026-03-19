@@ -110,26 +110,13 @@
 
     <!-- Main Content -->
     <div class="main-content">
-        <!-- Universal Page Title -->
-        <h1 class="page-title" data-t-key="main_title">{{ t.main_title }}</h1>
-        <hr class="title-divider">
-
-        {% if journal %}
-        <div class="journal-page">
-            <div class="page-header d-flex justify-content-between align-items-center">
-                <div class="d-flex align-items-center">
-                    <div>
-                        {% set j_day = journal.day_number_en if lang == 'en' else journal.day_number %}
-                        <div class="mobile-day-badge t-data" data-zh="{{ journal.day_number }}"
-                            data-en="{{ journal.day_number_en }}">
-                            {{ j_day if j_day else '' }}
-                        </div>
-                        <h4 class="t-data" data-zh="{{ journal.title }}" data-en="{{ journal.title_en }}">{{
-                            journal.title if lang == 'zh' else journal.title_en }}</h4>
-                        <small class="opacity-75">📅 {{ journal.date }}</small>
-                    </div>
-                </div>
-                <!-- Mobile Controls in Header (Tucked) -->
+        <!-- Redesigned Mobile Header -->
+        <div class="mobile-header-refined d-md-none">
+            <!-- Utility Bar (warm gradient) -->
+            <div class="mobile-utility-bar">
+                <button class="mobile-menu-toggle-embedded" onclick="toggleMenu()" aria-label="Toggle Menu">
+                    <i class="bi bi-list"></i>
+                </button>
                 <div class="mobile-lang-capsule">
                     <a href="#" onclick="switchLanguage('zh'); return false;"
                         class="capsule-btn zh {{ 'active' if lang == 'zh' else '' }}">中文</a>
@@ -137,10 +124,50 @@
                     <a href="#" onclick="switchLanguage('en'); return false;"
                         class="capsule-btn en {{ 'active' if lang == 'en' else '' }}">EN</a>
                 </div>
-                <div class="d-flex gap-2 export-container">
-                    <button id="exportImgBtn" class="back-btn small-btn" onclick="exportAsImage()">
-                        <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
-                    </button>
+            </div>
+            <!-- Centered Avatar + Title -->
+            <div class="mobile-branding">
+                <a href="/">
+                    <img src="/static/Rich-boy.png" alt="Rich" class="mobile-hero-img">
+                </a>
+                <h2 class="mobile-site-title" data-t-key="main_title">{{ t.main_title }}</h2>
+            </div>
+        </div>
+
+        <!-- Universal Page Title (Desktop Only or conditionally styled) -->
+        <h1 class="page-title desktop-only-title" data-t-key="main_title">{{ t.main_title }}</h1>
+        <hr class="title-divider desktop-only-divider">
+
+        {% if journal %}
+        <div class="journal-page">
+            <div class="page-header">
+                <div class="header-main-row d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div>
+                            {% set j_day = journal.day_number_en if lang == 'en' else journal.day_number %}
+                            <div class="mobile-day-badge t-data" data-zh="{{ journal.day_number }}"
+                                data-en="{{ journal.day_number_en }}">
+                                {{ j_day if j_day else '' }}
+                            </div>
+                            <h4 class="t-data" data-zh="{{ journal.title }}" data-en="{{ journal.title_en }}">{{
+                                journal.title if lang == 'zh' else journal.title_en }}</h4>
+                            <small class="opacity-75">📅 {{ journal.date }}</small>
+                        </div>
+                    </div>
+
+                    <div class="header-controls-group d-none d-md-flex align-items-center gap-2">
+                        <!-- Desktop Language Capsule -->
+                        <div class="desktop-lang-capsule">
+                            <!-- Desktop usually has the language toggle in the sidebar-left, 
+                                 but if it's missing from the main content, we might keep it tucked here -->
+                        </div>
+
+                        <div class="export-container">
+                            <button id="exportImgBtn" class="back-btn small-btn" onclick="exportAsImage()">
+                                <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="page-content journal-content">
@@ -153,16 +180,6 @@
             </div>
         </div>
         {% elif journals %}
-        <div class="mobile-header">
-            <!-- Mobile Controls in Header (Tucked) -->
-            <div class="mobile-lang-capsule">
-                <a href="#" onclick="switchLanguage('zh'); return false;"
-                    class="capsule-btn zh {{ 'active' if lang == 'zh' else '' }}">中文</a>
-                <div class="capsule-divider"></div>
-                <a href="#" onclick="switchLanguage('en'); return false;"
-                    class="capsule-btn en {{ 'active' if lang == 'en' else '' }}">EN</a>
-            </div>
-        </div>
         <div class="journal-grid">
             {% for j in journals %}
             <a href="/{{ j.date.replace('-', '/') }}/" class="journal-card">
@@ -175,11 +192,9 @@
                         {{ card_day if card_day else '' }}
                     </div>
                     <h5 class="card-title t-data" data-zh="{{ j.title }}" data-en="{{ j.title_en }}">{{ j.title if
-                        lang
-                        == 'zh' else j.title_en }}</h5>
+                        lang == 'zh' else j.title_en }}</h5>
                     <div class="preview-text zh-only">{{ j.preview | safe }}</div>
-                    <div class="preview-text en-only">{{ j.preview_en | safe if j.preview_en else j.preview | safe
-                        }}
+                    <div class="preview-text en-only">{{ j.preview_en | safe if j.preview_en else j.preview | safe }}
                     </div>
                     <div class="read-more">
                         <span data-t-key="read_more">{{ t.read_more }}</span> <i class="bi bi-arrow-right"></i>
@@ -197,19 +212,14 @@
         {% endif %}
     </div>
 
-    <!-- Mobile Navigation Icon (Fixed Position) -->
-    <div class="mobile-controls">
-        <button class="mobile-menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
-            <i class="bi bi-list"></i>
-        </button>
-    </div>
-
-
     <!-- Mobile Menu Overlay -->
     <div id="mobileMenu" class="mobile-menu-overlay">
         <div class="mobile-menu-content">
             <div class="mobile-menu-header">
-                <h5 class="m-0" data-t-key="site_title">{{ t.site_title }}</h5>
+                <div class="d-flex align-items-center gap-2">
+                    <img src="/static/Rich-boy.png" alt="Rich" style="width: 30px; height: 30px; border-radius: 50%;">
+                    <h5 class="m-0" data-t-key="site_title">{{ t.site_title }}</h5>
+                </div>
                 <button class="close-btn" onclick="toggleMenu()">&times;</button>
             </div>
             <div class="mobile-menu-body">
@@ -221,13 +231,13 @@
                 </div>
 
                 <!-- Actions -->
-                {% if journal %}
                 <div class="mobile-actions mb-4">
+                    {% if journal %}
                     <button class="export-btn-mobile w-100" onclick="exportAsImage(); toggleMenu();">
                         <i class="bi bi-image"></i> <span data-t-key="export_image">{{ t.export_image }}</span>
                     </button>
+                    {% endif %}
                 </div>
-                {% endif %}
 
                 <!-- Article List -->
                 <h6 class="list-header">📚 <span data-t-key="list_header">{{ '文章列表' if lang == 'zh' else 'Articles'
@@ -396,61 +406,55 @@
 
         // Auto-expand current archive
         function autoExpandArchive() {
-            // First, collapse all
-            document.querySelectorAll('.month-content').forEach(el => el.style.display = 'none');
-            document.querySelectorAll('[id^="year-"]').forEach(el => el.style.display = 'none');
-            document.querySelectorAll('.toggle-icon').forEach(icon => {
-                if (icon && icon.parentElement.classList.contains('month-label')) {
-                    icon.textContent = '▶';
-                } else if (icon && icon.parentElement.classList.contains('month-toggle')) {
-                    icon.textContent = '▶';
-                }
-            });
+            // Collapse everything first
+            document.querySelectorAll('.month-content, [id^="year-"]').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.toggle-icon').forEach(icon => icon.textContent = '▶');
 
             const activeLink = document.querySelector('.article-list .active');
+            let targetYear, targetMonth;
+
             if (activeLink) {
                 const date = activeLink.getAttribute('data-date');
                 if (date) {
-                    const year = date.substring(0, 4);
-                    const month = date.substring(5, 7);
-
-                    const prefixes = ['', 'med-', 'mobile-'];
-                    prefixes.forEach(prefix => {
-                        const yearEl = document.getElementById('year-' + prefix + year);
-                        const yearIcon = document.getElementById('icon-' + prefix + year);
-                        if (yearEl) {
-                            yearEl.style.display = 'block';
-                            if (yearIcon) yearIcon.textContent = '▼';
-                        }
-
-                        const monthId = prefix + year + '-' + month;
-                        const monthEl = document.getElementById('month-' + monthId);
-                        const monthIcon = document.getElementById('icon-' + monthId);
-                        if (monthEl) {
-                            monthEl.style.display = 'block';
-                            if (monthIcon) monthIcon.textContent = '▼';
-                        }
-                    });
+                    targetYear = date.substring(0, 4);
+                    targetMonth = date.substring(5, 7);
                 }
             } else {
-                // Expand the first year by default if on home page
-                const groups = document.querySelectorAll('.month-group');
-                if (groups && groups.length > 0) {
-                    const firstYearLabel = groups[0].querySelector('.month-label');
-                    if (firstYearLabel) {
-                        const onclick = firstYearLabel.getAttribute('onclick');
-                        const match = onclick.match(/'([^']+)'/);
-                        if (match) {
-                            const yearId = match[1];
-                            const yearEl = document.getElementById('year-' + yearId);
-                            const icon = document.getElementById('icon-' + yearId);
-                            if (yearEl) {
-                                yearEl.style.display = 'block';
-                                if (icon) icon.textContent = '▼';
-                            }
-                        }
+                const firstYearGroup = document.querySelector('.month-group');
+                if (firstYearGroup) {
+                    const yearLabel = firstYearGroup.querySelector('.month-label');
+                    const onclick = yearLabel.getAttribute('onclick');
+                    const match = onclick.match(/'([^']+)'/);
+                    if (match) targetYear = match[1].replace('med-', '').replace('mobile-', '');
+
+                    const firstMonthToggle = firstYearGroup.querySelector('.month-toggle');
+                    if (firstMonthToggle) {
+                        const mOnclick = firstMonthToggle.getAttribute('onclick');
+                        const mMatch = mOnclick.match(/'([^']+)'/);
+                        if (mMatch) targetMonth = mMatch[1].split('-').pop();
                     }
                 }
+            }
+
+            if (targetYear) {
+                const prefixes = ['', 'med-', 'mobile-'];
+                prefixes.forEach(prefix => {
+                    const yEl = document.getElementById('year-' + prefix + targetYear);
+                    if (yEl) {
+                        yEl.style.display = 'block';
+                        const yIcon = document.getElementById('icon-' + prefix + targetYear);
+                        if (yIcon) yIcon.textContent = '▼';
+                    }
+                    if (targetMonth) {
+                        const mId = prefix === 'mobile-' ? prefix + targetYear + '-' + targetMonth : prefix + targetYear + '-' + targetMonth;
+                        const mEl = document.getElementById('month-' + mId);
+                        if (mEl) {
+                            mEl.style.display = 'block';
+                            const mIcon = document.getElementById('icon-' + mId);
+                            if (mIcon) mIcon.textContent = '▼';
+                        }
+                    }
+                });
             }
         }
 

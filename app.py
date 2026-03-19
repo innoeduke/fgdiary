@@ -17,8 +17,10 @@ app.add_url_rule('/lang/<lang>/', 'set_language', set_language)
 
 if __name__ == '__main__':
     import os
-    port = int(os.environ.get('PORT', 5001))
+    from pathlib import Path
+    port = int(os.environ.get("PORT", 8080))
+    journal_base = Path.home() / "workspaces" / "fugui-diary"
     print(f"🌻 富贵日记服务启动中...")
-    print(f"📁 日记目录: ~/.openclaw/workspace/memory/journal")
+    print(f"📁 日记目录: {journal_base}")
     print(f"🌐 访问地址: http://localhost:{port}")
     app.run(host='0.0.0.0', port=port, debug=False)
